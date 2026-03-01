@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flo Kitchen - Cireng Kuah Keju Creamy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #f39c12;
+            --secondary: #2c3e50;
+            --light: #f9f9f9;
+            --whatsapp: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(--secondary); line-height: 1.6; }
+
+        /* Header & Hero */
+        header { background: white; padding: 20px; text-align: center; border-bottom: 3px solid var(--primary); }
+        .hero { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80'); 
+                background-size: cover; background-position: center; color: white; padding: 60px 20px; text-align: center; }
+
+        /* Content */
+        .container { max-width: 800px; margin: auto; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .product-img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+        h2 { color: var(--primary); margin-bottom: 10px; }
+        .owner { font-style: italic; color: #7f8c8d; font-size: 0.9em; }
+
+        /* Buttons & Badges */
+        .badge { display: inline-block; background: #eee; padding: 5px 12px; border-radius: 20px; font-size: 0.8em; margin: 5px 2px; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .btn-page { flex: 1; padding: 10px; border: none; border-radius: 8px; cursor: pointer; background: var(--secondary); color: white; font-size: 0.9em; transition: 0.3s; }
+        .btn-page:hover { opacity: 0.8; }
+
+        /* Floating WhatsApp */
+        .float-wa { position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px; background-color: var(--whatsapp); color: #FFF; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; z-index: 100; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+        /* Modal (Halaman Pop-up) */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto; }
+        .modal-content { background: white; margin: 10% auto; padding: 30px; width: 90%; max-width: 600px; border-radius: 15px; position: relative; }
+        .close-btn { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #999; }
+
+        footer { text-align: center; padding: 40px 20px; font-size: 0.8em; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Flo Kitchen</h1>
+        <p class="owner">Oleh: Agnes Yuliana Mulya</p>
+    </header>
+
+    <div class="hero">
+        <h2>Cireng Isi Kuah Keju Creamy</h2>
+        <p>Sensasi gurih, pedas, dan creamy dalam satu suapan.</p>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <img src="https://via.placeholder.com/600x400?text=Foto+Cireng+Kuah+Keju" alt="Produk Flo Kitchen" class="product-img">
+            <h3>Menu Andalan</h3>
+            <p>Cireng kenyal dengan isian melimpah yang disiram kuah keju spesial. Pilih isian favoritmu:</p>
+            <div style="margin: 10px 0;">
+                <span class="badge">Ayam Suir</span>
+                <span class="badge">Sosis</span>
+                <span class="badge">Telur</span>
+            </div>
+            <p><i class="fas fa-map-marker-alt" style="color:red"></i> Kp. Ciletuh, Desa Ciderum, Kec. Caringin, Bogor, Jawa Barat.</p>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-page" onclick="showModal('faq')">FAQ</button>
+            <button class="btn-page" onclick="showModal('tnc')">T & C</button>
+            <button class="btn-page" onclick="showModal('refund')">Refund Policy</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Flo Kitchen - Agnes Yuliana Mulya. All Rights Reserved.
+    </footer>
+
+    <a href="https://wa.me/6281292615162?text=Halo%20Flo%20Kitchen,%20saya%20ingin%20pesan%20Cireng%20Isi%20Kuah%20Keju..." class="float-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="modalContainer" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const content = {
+            faq: `
+                <h2>FAQ (Pertanyaan Umum)</h2>
+                <hr><br>
+                <p><b>1. Apakah bisa kirim ke luar Bogor?</b><br>Untuk saat ini kami melayani area Bogor dan sekitarnya via kurir instan agar kualitas kuah keju tetap terjaga.</p><br>
+                <p><b>2. Bagaimana cara memanaskan cireng?</b><br>Cukup panaskan kuah keju dengan api kecil, lalu masukkan cireng. Jangan terlalu lama agar tidak lembek.</p>
+            `,
+            tnc: `
+                <h2>Terms & Conditions</h2>
+                <hr><br>
+                <p>1. Pemesanan dilakukan H-1 atau sesuai ketersediaan stok.</p>
+                <p>2. Pembayaran dilakukan via transfer sebelum pengiriman.</p>
+                <p>3. Harga belum termasuk ongkos kirim dari Caringin.</p>
+            `,
+            refund: `
+                <h2>Refund Policy</h2>
+                <hr><br>
+                <p>Kami memastikan produk dikirim dalam keadaan segar. Jika produk rusak/basi saat diterima akibat kesalahan tim Flo Kitchen, silakan kirimkan video unboxing dalam waktu 2 jam setelah diterima untuk proses pengembalian dana atau pengiriman ulang.</p>
+            `
+        };
+
+        function showModal(type) {
+            document.getElementById('modalBody').innerHTML = content[type];
+            document.getElementById('modalContainer').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modalContainer').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('modalContainer')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
